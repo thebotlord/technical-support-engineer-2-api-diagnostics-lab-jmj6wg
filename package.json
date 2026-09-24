@@ -1,0 +1,14 @@
+{
+  "name": "technical-support-engineer-2-api-diagnostics-lab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A practice project focused on reproducible API diagnostics.",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
