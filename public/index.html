@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Relay / API Diagnostics Lab</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script type="module" src="/app.js">
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to workspace</a>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Relay lab home">
+        <span class="brand-icon">≋</span> relay<span class="brand-divider">/</span>
+        <span class="brand-sub">support lab</span>
+      </a>
+      <div class="header-meta">
+        <span class="local-dot">
+        </span> Local environment <span class="practice">Practice project</span>
+      </div>
+    </header>
+    <main id="main">
+      <section class="hero" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow">ENGINEERING WORKSPACE / MESSAGING API</p>
+          <h1 id="page-title">Every response tells a story.</h1>
+          <p class="hero-copy">Reproduce the issue. Follow the evidence. Close the loop.</p>
+        </div>
+        <button id="reset" class="secondary">↻ Reset lab</button>
+      </section>
+      <div class="simulation">
+        <span aria-hidden="true">ⓘ</span>
+        <span>
+          <strong>A safe space to troubleshoot.</strong> Credentials, carriers, traffic and time are simulated locally. No real messages. No external connections.</span>
+          <span class="simulation-tag">SIMULATOR</span>
+        </div>
+        <section class="metrics" aria-label="Session metrics">
+          <article>
+            <span>Attempted requests</span>
+            <strong id="metric-attempts">0</strong>
+            <small>All responses preserved</small>
+          </article>
+          <article>
+            <span>API acceptance rate</span>
+            <strong id="metric-acceptance">0%</strong>
+            <small>HTTP 202 · not delivery</small>
+          </article>
+          <article>
+            <span>Confirmed deliveries</span>
+            <strong id="metric-delivered">0</strong>
+            <small>Verified delivery receipts</small>
+          </article>
+          <article>
+            <span>Unresolved cases</span>
+            <strong id="metric-unresolved">3</strong>
+            <small>Across the support queue</small>
+          </article>
+        </section>
+        <div class="workspace-heading">
+          <h2>Investigation workspace</h2>
+          <span id="clock" class="mono">
+          </span>
+        </div>
+        <div class="layout">
+          <aside class="panel queue" aria-labelledby="queue-heading">
+            <div class="panel-heading">
+              <h2 id="queue-heading">Case queue <span id="case-count" class="count">3</span>
+              </h2>
+              <button id="new-case" class="icon-button" aria-label="Create custom case">＋</button>
+            </div>
+            <div class="filters">
+              <label>Priority<select id="priority-filter">
+                <option value="">All priorities</option>
+                <option>High</option>
+                <option>Medium</option>
+                <option>Low</option>
+              </select>
+            </label>
+            <label>Status<select id="status-filter">
+              <option value="">All statuses</option>
+              <option>Open</option>
+              <option>Investigating</option>
+              <option>Escalated</option>
+              <option>Resolved</option>
+            </select>
+          </label>
+        </div>
+        <div id="case-list">
+        </div>
+        <div class="queue-footer">
+          <span class="local-dot">
+          </span> Session stored in server memory</div>
+        </aside>
+        <section class="center-column" aria-label="Request workspace">
+          <div class="panel composer">
+            <div class="panel-heading">
+              <h2>Message request</h2>
+              <span class="method">POST <span>/api/messages</span>
+            </span>
+          </div>
+          <div class="case-context">
+            <span id="context-id" class="mono">
+            </span>
+            <strong id="context-customer">
+            </strong>
+            <span id="context-title">
+            </span>
+          </div>
+          <form id="composer" novalidate>
+            <label>Diagnostic scenario<select name="scenario" id="scenario">
+              <option value="auth">01 / Authentication recovery</option>
+              <option value="delivery">02 / Carrier deliverability</option>
+              <option value="quota">03 / Quota recovery</option>
+              <option value="timeout">04 / Timeout reconciliation</option>
+            </select>
+          </label>
+          <div class="field-row">
+            <label>Lab credential<select name="credential" id="credential">
+              <option value="expired">Expired · lab_key_old</option>
+              <option value="valid">Valid · lab_key_active</option>
+            </select>
+            <small id="credential-error" class="field-error">
+            </small>
+          </label>
+          <label>Route<select name="route" id="route">
+            <option value="standard">Standard / unaffected</option>
+            <option value="filtered">Carrier / filtered</option>
+          </select>
+          <small id="route-error" class="field-error">
+          </small>
+        </label>
+      </div>
+      <label>Synthetic recipient<input name="recipient" id="recipient" value="+15550100123" aria-describedby="recipient-help recipient-error">
+        <small id="recipient-help">Reserved lab format: +15550100 + three digits</small>
+        <small id="recipient-error" class="field-error">
+        </small>
+      </label>
+      <label>Message body<textarea name="body" id="body" rows="2" maxlength="500" aria-describedby="body-error">Your order is ready for collection.</textarea>
+        <small id="body-error" class="field-error">
+        </small>
+      </label>
+      <label>Idempotency key<div class="input-action">
+        <input name="idempotencyKey" id="idempotencyKey" value="lab-auth-001" aria-describedby="key-help idempotencyKey-error">
+        <button type="button" id="new-key" class="secondary">New key</button>
+      </div>
+      <small id="key-help">Reuse the same key to reconcile an uncertain outcome.</small>
+      <small id="idempotencyKey-error" class="field-error">
+      </small>
+    </label>
+    <div id="form-error" role="alert">
+    </div>
+    <div class="form-actions">
+      <span class="local-label">◉ Synthetic traffic only</span>
+      <button id="submit" class="primary" type="submit">Send request <span aria-hidden="true">↗</span>
+      </button>
+    </div>
+  </form>
+</div>
+<section class="panel inspector" aria-labelledby="inspector-heading">
+  <div class="panel-heading">
+    <h2 id="inspector-heading">Response inspector</h2>
+    <span id="response-status" class="chip neutral">○ Awaiting request</span>
+  </div>
+  <div id="request-tabs" class="request-tabs" aria-label="Request history">
+  </div>
+  <div id="response-content" class="empty">
+    <span class="empty-icon">⌘</span>
+    <strong>Your investigation starts here</strong>
+    <p>Send a synthetic request to inspect its response,<br>correlation ID and delivery journey.</p>
+  </div>
+  <div class="inspector-actions">
+    <button id="advance" class="secondary" disabled>▷ Advance delivery</button>
+    <button id="retry" class="secondary" disabled>↻ Retry request</button>
+    <button id="advance-clock" class="text-button">+30s lab clock</button>
+  </div>
+</section>
+</section>
+<aside class="panel details" aria-labelledby="details-heading">
+  <div class="panel-heading">
+    <h2 id="details-heading">Case notebook</h2>
+    <span class="notebook-icon">▤</span>
+  </div>
+  <div class="detail-body">
+    <div class="field-row">
+      <label>Priority<select id="case-priority">
+        <option>High</option>
+        <option>Medium</option>
+        <option>Low</option>
+      </select>
+    </label>
+    <label>Status<select id="case-status">
+    </select>
+  </label>
+</div>
+<label>Investigation notes<textarea id="notes" rows="4" placeholder="Record impact, observations and next steps…">
+</textarea>
+</label>
+<button id="save-case" class="secondary full">Save notebook</button>
+<div class="section-divider">
+</div>
+<div class="subheading">
+  <h3>Evidence collection</h3>
+  <span id="evidence-count" class="count">0</span>
+</div>
+<p class="help">Select requests to include in your handoff.</p>
+<div id="evidence-list" class="evidence-list">
+</div>
+<div class="section-divider">
+</div>
+<h3>Communicate & escalate</h3>
+<p class="help">Evidence-led drafts. Editable. Never sent.</p>
+<label class="sr-only" for="export-type">Draft type</label>
+<select id="export-type">
+  <option value="email">Customer email</option>
+  <option value="chat">Customer chat</option>
+  <option value="phone">Phone troubleshooting outline</option>
+  <option value="carrier">Carrier escalation</option>
+  <option value="engineering">Engineering bug report</option>
+</select>
+<button id="generate" class="primary full" disabled>✧ Generate draft</button>
+<label id="draft-label" for="draft">Communication draft</label>
+<textarea id="draft" rows="7" placeholder="Attach evidence to generate a draft.">
+</textarea>
+<div class="field-row">
+  <button id="download-text" class="secondary" disabled>↓ Text</button>
+  <button id="download-json" class="secondary" disabled>↓ JSON</button>
+</div>
+</div>
+</aside>
+</div>
+<section class="panel activity">
+  <div class="panel-heading">
+    <h2>Recent activity</h2>
+    <span class="muted">Current session</span>
+  </div>
+  <div id="activity-list" class="activity-list">No requests yet. Your diagnostic trail will appear here.</div>
+</section>
+</main>
+<footer>
+  <span>relay / API Diagnostics Lab</span>
+  <span>Practice project · Deterministic by design · Local by default</span>
+</footer>
+<div id="announcer" class="sr-only" aria-live="polite">
+</div>
+<dialog id="reset-dialog">
+  <form method="dialog">
+    <h2>Reset this lab session?</h2>
+    <p>This clears all requests, notes and custom cases and restores the three practice cases.</p>
+    <div class="dialog-actions">
+      <button value="cancel" class="secondary">Keep investigating</button>
+      <button value="reset" class="danger">Reset lab</button>
+    </div>
+  </form>
+</dialog>
+<dialog id="new-dialog">
+  <form id="new-form">
+    <h2>Create a practice case</h2>
+    <label>Case title<input id="new-title" required maxlength="120">
+    </label>
+    <div class="dialog-actions">
+      <button type="button" id="cancel-new" class="secondary">Cancel</button>
+      <button class="primary">Create case</button>
+    </div>
+  </form>
+</dialog>
+</body>
+</html>
