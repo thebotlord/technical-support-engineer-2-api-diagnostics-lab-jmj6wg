@@ -3,9 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "description": "A practice project focused on reproducible API diagnostics.",
-  "main": "src/index.js",
+  "main": "server.js",
   "scripts": {
-    "start": "node src/index.js",
+    "start": "node server.js",
     "test": "node --test"
   },
   "engines": {
